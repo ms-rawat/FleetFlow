@@ -1,9 +1,22 @@
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import jsonwebtoken from "jsonwebtoken";
+import UserType from "../models/UserTypes.js";
 
 
 const resolvers = {
+
+    Query: {
+      userTypes: async () => {
+        const data = await UserType.find();
+        return data.map((type) => ({
+          id: type._id.toString(),
+          userType: type.userType,
+          value: type.value,
+        }));
+      },
+    },
+
 
   Mutation: {
 

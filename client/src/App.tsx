@@ -15,6 +15,7 @@ import { setTheme } from "./Redux/ReduxSlices/themeSlice";
 import ScreenSizeListener from "./services/ScreenSizeListener";
 import ProjectForm from "./pages/Projects/ProjectForm";
 import AllProjects from "./pages/Projects/AllProjects";
+import UserTypePage from "./pages/auth/UserType";
 
 const router = createBrowserRouter([
   { path: "/login", element: <LoginPage /> },
@@ -32,71 +33,11 @@ const router = createBrowserRouter([
         path: "dashboard", // this matches "/dashboard"
         element: <Dashboard />,
       },
-       {
-        path: 'AllProjects',
-        element: <AllProjects/>
-      },
       {
-        path: 'ProjectForm',
-        element: <ProjectForm/>
-      },
-      // Auth Routes
-      {
-        path: "auth/*", // Use '*' for nested auth routes if Auth component handles them
-        element: <>auth</>,
-      },
-      // Other top-level routes (placeholders for now)
-      {
-        path: "github",
-        element: <>github</>,
-      },
-      {
-        path: "notifications",
-        element: <>notifications</>,
-      },
-      {
-        path: "settings",
-        element: <>settings</>,
-      },
-      {
-        path: "snippets",
-        element: <>snippets</>,
-      },
-      {
-        path: "ai-assistant",
-        element: <>ai-assistant</>,
+        path: "UserType",
+        element : <UserTypePage/>
       },
 
-      // --- Task Management Routes ---
-      {
-        path: "tasks",
-        element: <Outlet />, // This allows nested routes to render within ProjectDetails/TaskDetail
-        children: [
-          {
-            index: true, // Renders ProjectsOverview when path is exactly '/tasks'
-            element: <ProjectsOverview />,
-          },
-          {
-            path: "new-project",
-            element: <NewProject />,
-          },
-          {
-            path: ":projectId", // Dynamic segment for Project ID (e.g., /tasks/123)
-            element: <ProjectDetails />, // Shows project details and its tasks
-            children: [
-              // Nested routes specific to a project's tasks
-              {
-                path: "new-task", // Route: /tasks/:projectId/new-task
-                element: <NewTask />,
-              },
-              {
-                path: ":taskId", // Route: /tasks/:projectId/:taskId (e.g., /tasks/123/456)
-                element: <TaskDetail />,
-              },
-            ],
-          },
-        ],
-      },
     ],
   },
 ]);
