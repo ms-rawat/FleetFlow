@@ -1,10 +1,10 @@
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LoginPage from "./pages/auth/Login";
 import Reginstration from "./pages/auth/Reginstration";
 import Dashboard from "./pages/dashboard/Dashboard";
 import { type RootState } from "./Redux/Store";
 import Layout from "./layouts/Layout";
-import ProjectsOverview from "./pages/Projects/ProjectsOverview";
+// import ProjectsOverview from "./pages/Projects/ProjectsOverview"; // Removed duplicate/unused logic preference or keep if needed
 import NewProject from "./pages/Projects/ProjectForm";
 import ProjectDetails from "./pages/Projects/ProjectDetails";
 import NewTask from "./pages/tasks/NewTask";
@@ -13,7 +13,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setTheme } from "./Redux/ReduxSlices/themeSlice";
 import ScreenSizeListener from "./services/ScreenSizeListener";
-import ProjectForm from "./pages/Projects/ProjectForm";
+// import ProjectForm from "./pages/Projects/ProjectForm"; // Duplicate of NewProject
 import AllProjects from "./pages/Projects/AllProjects";
 import UserTypePage from "./pages/auth/UserType";
 
@@ -34,8 +34,28 @@ const router = createBrowserRouter([
         element: <Dashboard />,
       },
       {
+        path: "projects",
+        element: <AllProjects />,
+      },
+      {
+        path: "projects/new",
+        element: <NewProject />,
+      },
+      {
+        path: "projects/:id",
+        element: <ProjectDetails />,
+      },
+      {
+        path: "tasks/new",
+        element: <NewTask />,
+      },
+      {
+        path: "tasks/:id",
+        element: <TaskDetail />,
+      },
+      {
         path: "UserType",
-        element : <UserTypePage/>
+        element: <UserTypePage />
       },
 
     ],

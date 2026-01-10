@@ -1,0 +1,13 @@
+src/App.tsx(1,31): error TS6133: 'Outlet' is declared but its value is never read.
+src/App.tsx(7,1): error TS6133: 'ProjectsOverview' is declared but its value is never read.
+src/App.tsx(8,1): error TS6133: 'NewProject' is declared but its value is never read.
+src/App.tsx(9,1): error TS6133: 'ProjectDetails' is declared but its value is never read.
+src/App.tsx(10,1): error TS6133: 'NewTask' is declared but its value is never read.
+src/App.tsx(11,1): error TS6133: 'TaskDetail' is declared but its value is never read.
+src/App.tsx(16,1): error TS6133: 'ProjectForm' is declared but its value is never read.
+src/App.tsx(17,1): error TS6133: 'AllProjects' is declared but its value is never read.
+src/components/sidebar_package/components/sidebar/Sidebar.tsx(22,30): error TS2345: Argument of type 'number' is not assignable to parameter of type 'ScreenSize'.
+src/pages/Projects/ProjectDetails.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/Projects/ProjectForm.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/tasks/NewTask.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/tasks/TaskDetail.tsx(1,1): error TS6133: 'React' is declared but its value is never read.

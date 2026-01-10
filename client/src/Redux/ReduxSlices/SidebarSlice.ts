@@ -64,6 +64,7 @@ export const {
   closeSidebar,
   toggleCollapse,
   setCollapsed,
+  setWidth,
 } = sidebarSlice.actions;
 
 export default sidebarSlice.reducer;
